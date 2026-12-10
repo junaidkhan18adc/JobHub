@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobHub - My Applications</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        /* ================= GENERAL ================= */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            padding: 18px 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2f5eb8 !important;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+
+        .navbar-nav {
+            gap: 15px;
+        }
+
+        .nav-link {
+            color: #334155 !important;
+            font-size: 16px;
+        }
+
+        .nav-link:hover {
+            color: #2f5eb8 !important;
+        }
+
+        .nav-link.active {
+            color: #2f5eb8 !important;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            border: 1px solid #2f5eb8;
+            color: #2f5eb8;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        .login-btn:hover {
+            background: #2f5eb8;
+            color: white;
+        }
+
+        .get-btn {
+            background: #2f5eb8;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .get-btn:hover {
+            background: #234994;
+            color: white;
+        }
+
+        /* ================= MAIN ================= */
+
+        .applications-section {
+            padding: 60px 7%;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        /* ================= STATS ================= */
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 30px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: #eaf0ff;
+            color: #2f5eb8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* ================= APPLICATIONS ================= */
+
+        .section-heading {
+            font-size: 27px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            background: white;
+        }
+
+        .application-card h4 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .company-name {
+            color: #2f5eb8;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .job-info {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .job-info i {
+            margin-right: 5px;
+        }
+
+        .status {
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-interview {
+            background: #fff4d6;
+            color: #a16207;
+        }
+
+        .status-pending {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .status-accepted {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .view-btn {
+            background: #2f5eb8;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #234994;
+            color: white;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #172033;
+            color: white;
+            padding: 50px 7% 20px;
+            margin-top: 30px;
+        }
+
+        footer h4,
+        footer h5 {
+            color: white;
+        }
+
+        footer a {
+            color: #b5c0d0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .social a {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .copyright {
+            border-top: 1px solid #3a4558;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #b5c0d0;
+            text-align: center;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 991px) {
+
+            .navbar-nav {
+                margin-top: 15px;
+                gap: 5px;
+            }
+
+            .navbar .login-btn,
+            .navbar .get-btn {
+                margin-top: 10px;
+                margin-bottom: 5px;
+            }
+
+            .applications-section {
+                padding: 40px 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg">
+
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-briefcase-fill"></i>JobHub
+        </a>
+
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="search.html">
+                        Find Jobs
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="applications.html">
+                        Applications
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="profile.html">
+                        My Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="messages.html">
+                        Messages
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+
+            <div>
+
+                <a href="login.html" class="login-btn">
+                    Login
+                </a>
+
+                <a href="register.html" class="get-btn">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <section class="applications-section">
+
+        <h1 class="page-title">
+            My Applications
+        </h1>
+
+        <p class="page-subtitle">
+            Track your job applications and their current status.
+        </p>
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+
+                    <h3>12</h3>
+                    <p>Total Applications</p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-clock"></i>
+                    </div>
+
+                    <h3>5</h3>
+                    <p>Pending</p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+
+                    <h3>3</h3>
+                    <p>Interviews</p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-3">
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <h3>2</h3>
+                    <p>Offers</p>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ================= RECENT APPLICATIONS ================= -->
+
+        <h2 class="section-heading">
+            Recent Applications
+        </h2>
+
+
+        <!-- GOOGLE -->
+
+        <div class="application-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1">
+                    <img src="images/google.png"
+                        class="company-logo"
+                        alt="Google">
+                </div>
+
+                <div class="col-md-6">
+
+                    <h4>
+                        Senior Python Developer
+                    </h4>
+
+                    <div class="company-name">
+                        Google
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-geo-alt"></i>
+                        Karachi, Pakistan
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-calendar"></i>
+                        Applied Aug 14, 2026
+                    </div>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="status status-interview">
+                        Interview
+                    </span>
+
+                </div>
+
+                <div class="col-md-3 text-md-end mt-3 mt-md-0">
+
+                    <button class="view-btn"
+                        onclick="showApplication(
+                        'Senior Python Developer',
+                        'Google',
+                        'Karachi, Pakistan',
+                        'Interview',
+                        'Aug 14, 2026',
+                        'You applied for the Senior Python Developer position at Google.'
+                        )">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MICROSOFT -->
+
+        <div class="application-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1">
+                    <img src="images/microsoft.png"
+                        class="company-logo"
+                        alt="Microsoft">
+                </div>
+
+                <div class="col-md-6">
+
+                    <h4>
+                        Software Engineer
+                    </h4>
+
+                    <div class="company-name">
+                        Microsoft
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-geo-alt"></i>
+                        Lahore, Pakistan
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-calendar"></i>
+                        Applied Aug 12, 2026
+                    </div>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="status status-pending">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="col-md-3 text-md-end mt-3 mt-md-0">
+
+                    <button class="view-btn"
+                        onclick="showApplication(
+                        'Software Engineer',
+                        'Microsoft',
+                        'Lahore, Pakistan',
+                        'Pending',
+                        'Aug 12, 2026',
+                        'Your application for the Software Engineer position is currently under review.'
+                        )">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TESLA -->
+
+        <div class="application-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1">
+
+                    <img src="images/tesla.png"
+                        class="company-logo"
+                        alt="Tesla">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h4>
+                        Data Analyst
+                    </h4>
+
+                    <div class="company-name">
+                        Tesla
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-geo-alt"></i>
+                        California, US
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-calendar"></i>
+                        Applied Aug 10, 2026
+                    </div>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="status status-accepted">
+                        Accepted
+                    </span>
+
+                </div>
+
+                <div class="col-md-3 text-md-end mt-3 mt-md-0">
+
+                    <button class="view-btn"
+                        onclick="showApplication(
+                        'Data Analyst',
+                        'Tesla',
+                        'California, US',
+                        'Accepted',
+                        'Aug 10, 2026',
+                        'Your application for the Data Analyst position has been accepted.'
+                        )">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADOBE -->
+
+        <div class="application-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1">
+
+                    <img src="images/adobe.png"
+                        class="company-logo"
+                        alt="Adobe">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h4>
+                        UI/UX Designer
+                    </h4>
+
+                    <div class="company-name">
+                        Adobe
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-geo-alt"></i>
+                        Remote
+                    </div>
+
+                    <div class="job-info">
+                        <i class="bi bi-calendar"></i>
+                        Applied Aug 08, 2026
+                    </div>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="status status-rejected">
+                        Rejected
+                    </span>
+
+                </div>
+
+                <div class="col-md-3 text-md-end mt-3 mt-md-0">
+
+                    <button class="view-btn"
+                        onclick="showApplication(
+                        'UI/UX Designer',
+                        'Adobe',
+                        'Remote',
+                        'Rejected',
+                        'Aug 08, 2026',
+                        'Your application for the UI/UX Designer position was not selected for this opportunity.'
+                        )">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= APPLICATION MODAL ================= -->
+
+    <div class="modal fade" id="applicationModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Application Details
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <h4 id="modalTitle"></h4>
+
+                    <p>
+                        <strong>Company:</strong>
+                        <span id="modalCompany"></span>
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <span id="modalLocation"></span>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span id="modalStatus"></span>
+                    </p>
+
+                    <p>
+                        <strong>Applied Date:</strong>
+                        <span id="modalDate"></span>
+                    </p>
+
+                    <hr>
+
+                    <p id="modalDescription"></p>
+
+                    <div class="alert alert-primary">
+                        <i class="bi bi-info-circle"></i>
+                        Application Details
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <h4>
+                        <i class="bi bi-briefcase-fill"></i>
+                        JobHub
+                    </h4>
+
+                    <p>
+                 Connecting talented people with great career opportunities.
+                    </p>
+
+                    <h5 class="mt-4">
+                        Follow Us
+                    </h5>
+
+                    <div class="social">
+
+                        <a href="https://www.facebook.com"
+                            target="_blank">
+
+                            <i class="bi bi-facebook"></i>
+                            Facebook
+
+                        </a>
+
+                        <a href="https://www.youtube.com"
+                            target="_blank">
+
+                            <i class="bi bi-youtube"></i>
+                            YouTube
+
+                        </a>
+
+                        <a href="https://www.linkedin.com"
+                            target="_blank">
+
+                            <i class="bi bi-linkedin"></i>
+                            LinkedIn
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h5>Platform</h5>
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <a href="search.html">
+                        Find Jobs
+                    </a>
+
+                    <a href="applications.html">
+                        Applications
+                    </a>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h5>Account</h5>
+
+                    <a href="profile.html">
+                        My Profile
+                    </a>
+
+                    <a href="messages.html">
+                        Messages
+                    </a>
+
+                    <a href="settings.html">
+                        Settings
+                    </a>
+
+                </div>
+
+
+                <div class="col-md-2">
+
+                    <h5>Quick Links</h5>
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                    <a href="register.html">
+                        Create Account
+                    </a>
+
+                    <a href="search.html">
+                        Browse Jobs
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 JobHub. All rights reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= BOOTSTRAP JS ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- ================= MODAL SCRIPT ================= -->
+
+    <script>
+
+        function showApplication(
+            title,
+            company,
+            location,
+            status,
+            date,
+            description
+        ) {
+
+            document.getElementById("modalTitle").textContent = title;
+
+            document.getElementById("modalCompany").textContent = company;
+
+            document.getElementById("modalLocation").textContent = location;
+
+            document.getElementById("modalStatus").textContent = status;
+
+            document.getElementById("modalDate").textContent = date;
+
+            document.getElementById("modalDescription").textContent = description;
+
+            const modal =
+                new bootstrap.Modal(
+                    document.getElementById("applicationModal")
+                );
+
+            modal.show();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

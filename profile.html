@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiran Rashid - JobHub Profile</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            padding: 18px 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2f5eb8 !important;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+
+        .navbar-nav {
+            gap: 15px;
+        }
+
+        .nav-link {
+            color: #334155 !important;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #2f5eb8 !important;
+        }
+
+        .nav-link.active {
+            color: #2f5eb8 !important;
+            font-weight: 600;
+        }
+
+        .navbar-toggler {
+            border: 1px solid #cbd5e1;
+        }
+
+        .navbar-toggler-icon {
+            filter: none;
+        }
+
+        .login-btn {
+            border: 1px solid #2f5eb8;
+            color: #2f5eb8;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-right: 10px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #2f5eb8;
+            color: white;
+        }
+
+        .get-btn {
+            background: #2f5eb8;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .get-btn:hover {
+            background: #234994;
+            color: white;
+        }
+
+        /* ================= PROFILE HEADER ================= */
+
+        .profile-header {
+            height: 230px;
+            background: linear-gradient(120deg, #192743, #3159b5);
+        }
+
+        /* ================= PROFILE ================= */
+
+        .profile-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: -70px auto 50px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .profile-image {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid white;
+            margin-top: -75px;
+            display: block;
+            background: #e2e8f0;
+        }
+
+        .profile-name {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            color: #2f5eb8;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .profile-location {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .profile-location i {
+            margin-right: 5px;
+        }
+
+        .edit-btn {
+            border: 1px solid #2f5eb8;
+            color: #2f5eb8;
+            padding: 9px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #2f5eb8;
+            color: white;
+        }
+
+        /* ================= SECTIONS ================= */
+
+        .section-card {
+            background: white;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .section-title i {
+            color: #2f5eb8;
+            margin-right: 8px;
+        }
+
+        .about-text {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* ================= SKILLS ================= */
+
+        .skill {
+            display: inline-block;
+            background: #eaf1ff;
+            color: #2f5eb8;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= EXPERIENCE ================= */
+
+        .experience-item {
+            border-left: 3px solid #2f5eb8;
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .experience-item h5 {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .company {
+            color: #2f5eb8;
+            font-weight: 600;
+        }
+
+        .experience-item .date {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .experience-item p {
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        /* ================= EDUCATION ================= */
+
+        .education-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .education-icon {
+            width: 50px;
+            height: 50px;
+            background: #eaf1ff;
+            color: #2f5eb8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .education-item h5 {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .education-item p {
+            color: #64748b;
+            margin-bottom: 3px;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: #eaf1ff;
+            color: #2f5eb8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .contact-item h6 {
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+
+        .contact-item p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        /* ================= RESUME ================= */
+
+        .resume-box {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .resume-box h5 {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .resume-box p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .resume-btn {
+            background: #2f5eb8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .resume-btn:hover {
+            background: #234994;
+            color: white;
+        }
+
+        /* ================= ACTIVITY ================= */
+
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item i {
+            color: #2f5eb8;
+            margin-right: 10px;
+        }
+
+        .activity-item span {
+            color: #64748b;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #172033;
+            color: white;
+            padding: 50px 7% 20px;
+            margin-top: 50px;
+        }
+
+        footer h4,
+        footer h5 {
+            color: white;
+        }
+
+        footer p {
+            color: #b5c0d0;
+        }
+
+        footer a {
+            color: #b5c0d0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .social a {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .copyright {
+            border-top: 1px solid #3a4558;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #b5c0d0;
+            text-align: center;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 15px 4%;
+            }
+
+            .navbar-nav {
+                gap: 5px;
+                margin-top: 15px;
+            }
+
+            .login-btn,
+            .get-btn {
+                margin-top: 10px;
+                margin-bottom: 5px;
+            }
+
+            .profile-card {
+                padding: 25px;
+            }
+
+            .profile-name {
+                font-size: 25px;
+            }
+
+            .resume-box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .profile-container {
+                width: 94%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg">
+
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-briefcase-fill"></i>JobHub
+        </a>
+
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="search.html">
+                        Find Jobs
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="applications.html">
+                        Applications
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="profile.html">
+                        My Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="messages.html">
+                        Messages
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+
+            <div>
+
+                <a href="login.html" class="login-btn">
+                    Login
+                </a>
+
+                <a href="register.html" class="get-btn">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= PROFILE HEADER ================= -->
+
+    <div class="profile-header"></div>
+
+
+    <!-- ================= PROFILE CONTENT ================= -->
+
+    <div class="profile-container">
+
+        <!-- PROFILE CARD -->
+
+        <div class="profile-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <img src="images/profile.jpg"
+                        alt="Kiran Rashid Profile Picture"
+                        class="profile-image">
+
+                    <h1 class="profile-name">
+                        Kiran Rashid
+                    </h1>
+
+                    <div class="profile-role">
+                        BSCS Student
+                    </div>
+
+                    <div class="profile-location">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Karachi, Pakistan
+                    </div>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                    <a href="#" class="edit-btn">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-person"></i>
+                About Me
+            </h2>
+
+            <p class="about-text">
+                I am a passionate BSCS student interested in programming,
+                web development, and modern technology. I enjoy creating
+                responsive and professional websites using HTML, CSS,
+                Bootstrap, and JavaScript. I am continuously learning
+                new skills and looking for opportunities to grow.
+            </p>
+
+        </div>
+
+
+        <!-- ================= SKILLS ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-lightning-charge-fill"></i>
+                Skills
+            </h2>
+
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">Bootstrap</span>
+            <span class="skill">Python</span>
+            <span class="skill">Web Design</span>
+            <span class="skill">Responsive Design</span>
+
+        </div>
+
+
+        <!-- ================= EXPERIENCE ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-briefcase-fill"></i>
+                Experience
+            </h2>
+
+            <div class="experience-item">
+
+                <h5>
+                    Web Development Projects
+                </h5>
+
+                <div class="company">
+                    Personal Projects
+                </div>
+
+                <div class="date">
+                    2026 - Present
+                </div>
+
+                <p>
+                    Developing responsive websites and dashboard interfaces
+                    using HTML, CSS, Bootstrap, and JavaScript.
+                </p>
+
+            </div>
+
+
+            <div class="experience-item">
+
+                <h5>
+                    JobHub Dashboard
+                </h5>
+
+                <div class="company">
+                    Web Development Project
+                </div>
+
+                <div class="date">
+                    2026
+                </div>
+
+                <p>
+                    Created a professional job dashboard where users can
+                    search for jobs, apply for opportunities, manage profiles,
+                    and track applications.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= EDUCATION ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-mortarboard-fill"></i>
+                Education
+            </h2>
+
+            <div class="education-item">
+
+                <div class="education-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <div>
+
+                    <h5>
+                        Bachelor of Science in Computer Science
+                    </h5>
+
+                    <p>
+                        Jinnah University for Women
+                    </p>
+
+                    <p>
+                        2026 - Present
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTACT INFORMATION ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-person-lines-fill"></i>
+                Contact Information
+            </h2>
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                </div>
+
+                <div>
+
+                    <h6>Email</h6>
+
+                    <p>
+                        your.email@example.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+
+                <div>
+
+                    <h6>Phone</h6>
+
+                    <p>
+                        +92 XXX XXXXXXX
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <div class="contact-icon">
+                    <i class="bi bi-linkedin"></i>
+                </div>
+
+                <div>
+
+                    <h6>LinkedIn</h6>
+
+                    <p>
+                        LinkedIn Profile
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RESUME ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-file-earmark-person-fill"></i>
+                Resume
+            </h2>
+
+            <div class="resume-box">
+
+                <div>
+
+                    <h5>
+                        Kiran Rashid Resume
+                    </h5>
+
+                    <p>
+                        View or download my professional resume.
+                    </p>
+
+                </div>
+
+                <a href="#" class="resume-btn">
+                    <i class="bi bi-download"></i>
+                    Download Resume
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= PROFILE ACTIVITY ================= -->
+
+        <div class="section-card">
+
+            <h2 class="section-title">
+                <i class="bi bi-activity"></i>
+                Profile Activity
+            </h2>
+
+            <div class="activity-item">
+
+                <i class="bi bi-check-circle-fill"></i>
+                Updated profile information
+
+                <span>
+                    Recently
+                </span>
+
+            </div>
+
+
+            <div class="activity-item">
+
+                <i class="bi bi-briefcase-fill"></i>
+                Applied for new job opportunities
+
+                <span>
+                    Recently
+                </span>
+
+            </div>
+
+
+            <div class="activity-item">
+
+                <i class="bi bi-pencil-fill"></i>
+                Updated professional skills
+
+                <span>
+                    Recently
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <h4>
+                        <i class="bi bi-briefcase-fill"></i>
+                        JobHub
+                    </h4>
+
+                    <p>
+                        Connecting talented people with great
+                        career opportunities.
+                    </p>
+
+                    <h5 class="mt-4">
+                        Follow Us
+                    </h5>
+
+                    <div class="social">
+
+                        <a href="https://www.facebook.com" target="_blank">
+                            <i class="bi bi-facebook"></i>
+                            Facebook
+                        </a>
+
+                        <a href="https://www.youtube.com" target="_blank">
+                            <i class="bi bi-youtube"></i>
+                            YouTube
+                        </a>
+
+                        <a href="https://www.linkedin.com" target="_blank">
+                            <i class="bi bi-linkedin"></i>
+                            LinkedIn
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h5>Platform</h5>
+
+                    <a href="index.html">Home</a>
+                    <a href="search.html">Find Jobs</a>
+                    <a href="applications.html">Applications</a>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h5>Account</h5>
+
+                    <a href="profile.html">My Profile</a>
+                    <a href="messages.html">Messages</a>
+                    <a href="settings.html">Settings</a>
+
+                </div>
+
+
+                <div class="col-md-2">
+
+                    <h5>Quick Links</h5>
+
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Create Account</a>
+                    <a href="search.html">Browse Jobs</a>
+
+                </div>
+
+            </div>
+
+
+            
+                <div class="copyright">
+                © 2026 JobHub. All rights reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>
